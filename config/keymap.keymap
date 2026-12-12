@@ -6,18 +6,13 @@
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
 
-&nl_mode {
-    status = "okay";
-};
+#ifdef HAS_NEMU_LINK_MODE
+#define NL_MODE_KEY &nl_mode 2
+#else
+#define NL_MODE_KEY &none
+#endif
 
 / {
-    chosen {
-        zmk,physical-layout = &physical_layout_m;
-    };
-
-/ {
-    chosen { zmk,physical-layout = &physical_layout_m; };
-
     behaviors {
         hrm: hrm {
             compatible = "zmk,behavior-hold-tap";
@@ -296,16 +291,15 @@
         };
     };
 
-
     keymap {
         compatible = "zmk,keymap";
 
         layer_0 {
             bindings = <
-&kp LC(Y)  &kp Q  &kp W  &kp E        &kp R         &kp T                                            &kp Y         &kp U         &kp I        &kp O   &kp P   &kp C_VOL_UP
-&kp ESC    &kp A  &kp S  &hrm LALT D  &hrm LCTRL F  &hrm LSHFT G                                     &hrm LSHFT H  &hrm LCTRL J  &hrm LALT K  &kp L   &trans  &kp C_PP
-&kp LC(Z)  &kp Z  &kp X  &kp C        &kp V         &lt 2 B          &lt 4 LEFT_WIN  &lt 4 LEFT_WIN  &lt 2 N       &kp M         &trans       &trans  &trans  &kp C_VOL_DN
-&none      &none  &none  &none        &none         &lt (3) LS(TAB)  &lt 1 SPACE     &lt 1 KP_ENTER  &lt 4 TAB     &none         &none        &none   &none   &none
+&kp LC(Y)  &kp Q  &kp W  &kp E        &kp R         &kp T                                        &kp Y         &kp U         &kp I        &kp O   &kp P   &kp C_VOL_UP
+&kp ESC    &kp A  &kp S  &hrm LALT D  &hrm LCTRL F  &hrm LSHFT G                                 &hrm LSHFT H  &hrm LCTRL J  &hrm LALT K  &kp L   &trans  &kp C_PP
+&kp LC(Z)  &kp Z  &kp X  &kp C        &kp V         &lt 2 B        &lt 4 LEFT_WIN  &lt 4 LEFT_WIN  &lt 2 N       &kp M         &trans       &trans  &trans  &kp C_VOL_DN
+&none      &none  &none  &none        &none         &lt 3 LS(TAB)  &lt 1 SPACE     &lt 1 KP_ENTER  &lt 4 TAB     &none         &none        &none   &none   &none
             >;
         };
 
@@ -332,7 +326,7 @@
 &kp LC(Y)       &none      &kp LC(W)      &kp LC(R)  &kp LC(LS(T))  &kp LC(T)                          &kp LC(PG_DN)  &msc SCRL_UP    &mmv MOVE_UP    &msc SCRL_RIGHT  &zoomup       &kp C_AC_FORWARD
 &none           &kp LC(A)  &none          &kp LC(X)  &mkp LCLK      &mkp RCLK                          &kp LG(H)      &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &kp LC(N0)    &none
 &kp LC(Z)       &none      &kp LC(LS(V))  &kp LC(C)  &kp LC(V)      &kp LG(V)  &msc MOVE_Y(15)  &none  &kp LC(PG_UP)  &msc SCRL_DOWN  &kp PSCRN       &msc SCRL_LEFT   &zoomdown     &kp C_AC_BACK
-&bt BT_CLR_ALL  &none      &none          &none      &none          &none      &none            &none  &none          &none           &none           &bt BT_SEL 0     &bt BT_SEL 1  &bt BT_SEL 2
+&bt BT_CLR_ALL  &none      &none          &none      &none          &none      &none            &none  &none          &none           NL_MODE_KEY     &bt BT_SEL 0     &bt BT_SEL 1  &bt BT_SEL 2
             >;
         };
 
