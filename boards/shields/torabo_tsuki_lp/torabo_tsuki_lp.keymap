@@ -1,7 +1,7 @@
 #include <behaviors/nemu_link.dtsi>
 
 &nl_mode {
-    label = "NL_MODE";
+    status = "okay";
 };
 
 / {
