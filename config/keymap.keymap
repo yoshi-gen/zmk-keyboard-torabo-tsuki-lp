@@ -6,6 +6,15 @@
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
 
+&nl_mode {
+    label = "NEMU_LINK_MODE";
+};
+
+/ {
+    chosen {
+        zmk,physical-layout = &physical_layout_m;
+    };
+
 / {
     chosen { zmk,physical-layout = &physical_layout_m; };
 
