@@ -1,1 +1,7 @@
+#include <behaviors/nemu_link.dtsi>
+
+&nl_mode {
+    status = "okay";
+};
+
 #include "keymap.keymap"
