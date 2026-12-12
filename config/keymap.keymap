@@ -9,13 +9,21 @@
 #endif
 
 / {
-    combos {
+combos {
         compatible = "zmk,combos";
 
-        bt_clear {
-            bindings = <&bt BT_CLR>;
-            key-positions = <28 29>;
-            layers = <2>;
+        home_combo {
+            timeout-ms = <50>;
+            key-positions = <19 20>;
+            layers = <1>;
+            bindings = <&kp HOME>;
+        };
+
+        end_combo {
+            timeout-ms = <50>;
+            key-positions = <20 21>;
+            layers = <1>;
+            bindings = <&kp END>;
         };
     };
 
