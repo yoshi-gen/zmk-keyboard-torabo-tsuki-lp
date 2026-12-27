@@ -4,11 +4,5 @@
     status = "okay";
 };
 
-/ {
-    chosen {
-        zmk,physical-layout = &physical_layout_m;
-    };
-};
-
 #define HAS_NEMU_LINK_MODE 1
 #include "../../../config/keymap.keymap"

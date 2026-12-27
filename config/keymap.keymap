@@ -291,22 +291,43 @@
         };
     };
 
+    combos {
+        compatible = "zmk,combos";
+
+        /* Mapped to 66-key L-layout positions: LEFT=33, DOWN=34, RIGHT=35 on layer 1 */
+        home_combo {
+            timeout-ms = <50>;
+            key-positions = <33 34>;
+            layers = <1>;
+            bindings = <&kp HOME>;
+        };
+
+        end_combo {
+            timeout-ms = <50>;
+            key-positions = <34 35>;
+            layers = <1>;
+            bindings = <&kp END>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
         layer_0 {
             bindings = <
-&kp LC(Y)  &kp Q  &kp W  &kp E        &kp R         &kp T                                        &kp Y         &kp U         &kp I        &kp O   &kp P   &kp C_VOL_UP
-&kp ESC    &kp A  &kp S  &hrm LALT D  &hrm LCTRL F  &hrm LSHFT G                                 &hrm LSHFT H  &hrm LCTRL J  &hrm LALT K  &kp L   &trans  &kp C_PP
-&kp LC(Z)  &kp Z  &kp X  &kp C        &kp V         &lt 2 B        &lt 4 LEFT_WIN  &lt 4 LEFT_WIN  &lt 2 N       &kp M         &trans       &trans  &trans  &kp C_VOL_DN
-&none      &none  &none  &none        &none         &lt 3 LS(TAB)  &lt 1 SPACE     &lt 1 KP_ENTER  &lt 4 TAB     &none         &none        &none   &none   &none
+&none      &none  &none  &none        &none         &none                                           &none         &none         &none        &none   &none   &none
+&kp LC(Y)  &kp Q  &kp W  &kp E        &kp R         &kp T                                           &kp Y         &kp U         &kp I        &kp O   &kp P   &kp C_VOL_UP
+&kp ESC    &kp A  &kp S  &hrm LALT D  &hrm LCTRL F  &hrm LSHFT G    &none           &none           &hrm LSHFT H  &hrm LCTRL J  &hrm LALT K  &kp L   &trans  &kp C_PP
+&kp LC(Z)  &kp Z  &kp X  &kp C        &kp V         &lt 2 B         &lt 4 LEFT_WIN  &lt 4 LEFT_WIN  &lt 2 N       &kp M         &trans       &trans  &trans  &kp C_VOL_DN
+&none      &none  &none  &none        &none         &lt 3 LS(TAB)   &lt 1 SPACE     &lt 1 KP_ENTER  &lt 4 TAB     &none         &none        &none   &none   &none
             >;
         };
 
         layer_1 {
             bindings = <
+&none      &none   &none   &none     &none       &none                                                  &none                  &none      &none             &none      &none     &none
 &kp LC(Y)  &kp N7  &kp N8  &kp N9    &kp LS(N9)  &kp LS(N0)                                             &kp GRAVE              &kp DOT    &kp UP            &kp MINUS  &none     &none
-&kp N0     &kp N4  &kp N5  &kp N6    &kp LCTRL   &hrm LSHFT LANGUAGE_2                                  &hrm LSHFT LANGUAGE_1  &kp LEFT   &kp DOWN          &kp RIGHT  &kp SEMI  &kp LG(T)
+&kp N0     &kp N4  &kp N5  &kp N6    &kp LCTRL   &hrm LSHFT LANGUAGE_2  &none         &none             &hrm LSHFT LANGUAGE_1  &kp LEFT   &kp DOWN          &kp RIGHT  &kp SEMI  &kp LG(T)
 &kp LC(Z)  &kp N1  &kp N2  &kp N3    &kp LBKT    &kp RBKT               &kp LEFT_GUI  &none             &kp BSLH               &kp COMMA  &kp SINGLE_QUOTE  &kp EQUAL  &kp FSLH  &none
 &none      &none   &none   &macro15  &none       &kp DELETE             &none         &kp LS(KP_ENTER)  &kp BSPC               &none      &none             &none      &none     &none
             >;
@@ -314,8 +335,9 @@
 
         layer_2 {
             bindings = <
+&none  &none  &none             &none                  &none              &none                    &none  &none  &none  &none  &none  &none
 &none  &none  &kp LC(LA(RBKT))  &kp LC(LA(LS(PG_DN)))  &kp LC(LA(PG_DN))  &none                    &none  &none  &none  &none  &none  &none
-&none  &none  &none             &none                  &kp LC(LA(T))      &kp LC(E)                &none  &none  &none  &none  &none  &none
+&none  &none  &none             &none                  &kp LC(LA(T))      &kp LC(E)  &none  &none  &none  &none  &none  &none  &none  &none
 &none  &none  &kp LC(LA(LBKT))  &kp LC(LA(LS(PG_UP)))  &kp LC(LA(PG_UP))  &none      &none  &none  &none  &none  &none  &none  &none  &none
 &none  &none  &none             &none                  &none              &none      &none  &none  &none  &none  &none  &none  &none  &none
             >;
@@ -323,17 +345,19 @@
 
         layer_3 {
             bindings = <
+&none           &none      &none          &none      &none          &none                              &none          &none           &none           &none            &none         &none
 &kp LC(Y)       &none      &kp LC(W)      &kp LC(R)  &kp LC(LS(T))  &kp LC(T)                          &kp LC(PG_DN)  &msc SCRL_UP    &mmv MOVE_UP    &msc SCRL_RIGHT  &zoomup       &kp C_AC_FORWARD
-&none           &kp LC(A)  &none          &kp LC(X)  &mkp LCLK      &mkp RCLK                          &kp LG(H)      &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &kp LC(N0)    &none
-&kp LC(Z)       &none      &kp LC(LS(V))  &kp LC(C)  &kp LC(V)      &kp LG(V)  &msc MOVE_Y(15)  &none  &kp LC(PG_UP)  &msc SCRL_DOWN  &kp PSCRN       &msc SCRL_LEFT   &zoomdown     &kp C_AC_BACK
-&bt BT_CLR_ALL  &none      &none          &none      &none          &none      &none            &none  &none          &none           NL_MODE_KEY     &bt BT_SEL 0     &bt BT_SEL 1  &bt BT_SEL 2
+&none           &kp LC(A)  &none          &kp LC(X)  &mkp LCLK      &mkp RCLK        &none      &none  &kp LG(H)      &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &kp LC(N0)    &none
+&kp LC(Z)       &none      &kp LC(LS(V))  &kp LC(C)  &kp LC(V)      &kp LG(V)        &msc MOVE_Y(15) &none &kp LC(PG_UP) &msc SCRL_DOWN &kp PSCRN     &msc SCRL_LEFT   &zoomdown     &kp C_AC_BACK
+&bt BT_CLR_ALL  &none      &none          &none      &none          &none            &none      &none  &none          &none           NL_MODE_KEY     &bt BT_SEL 0     &bt BT_SEL 1  &bt BT_SEL 2
             >;
         };
 
         layer_4 {
             bindings = <
+&none           &none             &none    &none       &none       &none                     &none          &none         &none     &none  &none  &none
 &macro5         &macro3           &macro0  &kp LA(N7)  &kp LA(N4)  &kp LA(N1)                &kp LC(PG_DN)  &kp LC(UP)    &macro8   &none  &none  &none
-&macro6         &kp LC(B)         &macro1  &kp LA(N8)  &kp LA(N5)  &kp LA(N2)                &none          &none         &macro9   &none  &none  &none
+&macro6         &kp LC(B)         &macro1  &kp LA(N8)  &kp LA(N5)  &kp LA(N2)  &none  &none  &none          &none         &macro9   &none  &none  &none
 &macro7         &macro4           &macro2  &kp LA(N9)  &kp LA(N6)  &kp LA(N3)  &none  &none  &kp LC(PG_UP)  &kp LC(DOWN)  &macro10  &none  &none  &none
 &kp LC(LS(UP))  &kp LC(LS(DOWN))  &none    &none       &kp F2      &kp F4      &none  &none  &none          &none         &none     &none  &none  &none
             >;
@@ -341,8 +365,9 @@
 
         layer_5 {
             bindings = <
+&none   &none   &none   &none   &none   &none                 &none       &none       &none       &none         &none         &none
 &none   &trans  &trans  &trans  &trans  &trans                &kp LG(N7)  &kp LG(N8)  &kp LG(N9)  &trans        &trans        &trans
-&trans  &trans  &trans  &trans  &trans  &trans                &kp LG(N4)  &kp LG(N5)  &kp LG(N6)  &kp LEFT      &kp RIGHT     &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &none  &none  &kp LG(N4)  &kp LG(N5)  &kp LG(N6)  &kp LEFT      &kp RIGHT     &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &none  &none  &kp LG(N1)  &kp LG(N2)  &kp LG(N3)  &trans        &trans        &trans
 &none   &none   &none   &trans  &trans  &trans  &none  &none  &trans      &trans      &trans      &out OUT_USB  &out OUT_BLE  &bt BT_CLR
             >;
