@@ -291,25 +291,6 @@
         };
     };
 
-    combos {
-        compatible = "zmk,combos";
-
-        /* Mapped to 66-key L-layout positions: LEFT=33, DOWN=34, RIGHT=35 on layer 1 */
-        home_combo {
-            timeout-ms = <50>;
-            key-positions = <33 34>;
-            layers = <1>;
-            bindings = <&kp HOME>;
-        };
-
-        end_combo {
-            timeout-ms = <50>;
-            key-positions = <34 35>;
-            layers = <1>;
-            bindings = <&kp END>;
-        };
-    };
-
     keymap {
         compatible = "zmk,keymap";
 
