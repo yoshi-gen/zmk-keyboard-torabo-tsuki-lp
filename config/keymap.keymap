@@ -328,9 +328,9 @@
             bindings = <
 &none           &none      &none          &none      &none          &none                              &none          &none           &none           &none            &none         &none
 &kp LC(Y)       &none      &kp LC(W)      &kp LC(R)  &kp LC(LS(T))  &kp LC(T)                          &kp LC(PG_DN)  &msc SCRL_UP    &mmv MOVE_UP    &msc SCRL_RIGHT  &zoomup       &kp C_AC_FORWARD
-&none           &kp LC(A)  &none          &kp LC(X)  &mkp LCLK      &mkp RCLK        &none      &none  &kp LG(H)      &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &kp LC(N0)    &none
+NL_MODE_KEY     &kp LC(A)  &none          &kp LC(X)  &mkp LCLK      &mkp RCLK        &none      &none  &kp LG(H)      &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &kp LC(N0)    &none
 &kp LC(Z)       &none      &kp LC(LS(V))  &kp LC(C)  &kp LC(V)      &kp LG(V)        &msc MOVE_Y(15) &none &kp LC(PG_UP) &msc SCRL_DOWN &kp PSCRN     &msc SCRL_LEFT   &zoomdown     &kp C_AC_BACK
-&bt BT_CLR_ALL  &none      &none          &none      &none          &none            &none      &none  &none          &none           NL_MODE_KEY     &bt BT_SEL 0     &bt BT_SEL 1  &bt BT_SEL 2
+&bt BT_CLR_ALL  &none      &none          &none      &none          &none            &none      &none  &none          &none           &none           &bt BT_SEL 0     &bt BT_SEL 1  &bt BT_SEL 2
             >;
         };
 
