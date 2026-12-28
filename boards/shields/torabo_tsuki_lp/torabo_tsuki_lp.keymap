@@ -4,5 +4,4 @@
     status = "okay";
 };
 
-#define HAS_NEMU_LINK_MODE 1
 #include "../../../config/keymap.keymap"
