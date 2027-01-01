@@ -303,8 +303,8 @@
 &none      &none   &none   &none     &none       &none                                                  &none                  &none      &none             &none      &none     &none
 &kp LC(Y)  &kp N7  &kp N8  &kp N9    &kp LS(N9)  &kp LS(N0)                                             &kp GRAVE              &kp DOT    &kp UP            &kp MINUS  &none     &none
 &kp N0     &kp N4  &kp N5  &kp N6    &kp LCTRL   &hrm LSHFT LANGUAGE_2  &none         &none             &hrm LSHFT LANGUAGE_1  &kp LEFT   &kp DOWN          &kp RIGHT  &kp SEMI  &kp LG(T)
-&kp LC(Z)  &kp N1  &kp N2  &kp N3    &kp LBKT    &kp RBKT               &kp LEFT_GUI  &none             &kp BSLH               &kp COMMA  &kp SINGLE_QUOTE  &kp EQUAL  &kp FSLH  &none
-&none      &none   &none   &macro15  &none       &kp DELETE             &none         &kp LS(KP_ENTER)  &kp BSPC               &none      &none             &none      &none     &none
+&kp LC(Z)  &kp N1  &kp N2  &kp N3    &kp LBKT    &kp RBKT               &kp LEFT_GUI  &lt 5 RSHFT       &kp BSLH               &kp COMMA  &kp SINGLE_QUOTE  &kp EQUAL  &kp FSLH  &none
+&none      &none   &none   &macro15  &none       &kp DELETE             &kp SPACE     &kp LS(KP_ENTER)  &kp BSPC               &none      &none             &none      &none     &none
             >;
         };
 
@@ -341,9 +341,9 @@
         layer_5 {
             bindings = <
 &none   &none   &none   &none   &none   &none                 &none       &none       &none       &none         &none         &none
-&none   &trans  &trans  &trans  &trans  &trans                &kp LG(N7)  &kp LG(N8)  &kp LG(N9)  &trans        &trans        &trans
-&trans  &kp F4  &trans  &trans  &trans  &trans  &none  &none  &kp LG(N4)  &kp LG(N5)  &kp LG(N6)  &kp LEFT      &kp RIGHT     &trans
-&trans  &trans  &kp F2  &trans  &trans  &trans  &none  &none  &kp LG(N1)  &kp LG(N2)  &kp LG(N3)  &trans        &trans        &trans
+&kp F12  &kp F7  &kp F8  &kp F9  &trans  &trans                &kp LG(N7)  &kp LG(N8)  &kp LG(N9)  &trans        &trans        &trans
+&kp F10  &kp F4  &kp F5  &kp F6  &trans  &trans  &none  &none  &kp LG(N4)  &kp LG(N5)  &kp LG(N6)  &kp LEFT      &kp RIGHT     &trans
+&kp F11  &kp F1  &kp F2  &kp F3  &trans  &trans  &none  &none  &kp LG(N1)  &kp LG(N2)  &kp LG(N3)  &trans        &trans        &trans
 &none   &none   &none   &trans  &trans  &trans  &none  &none  &trans      &trans      &trans      &out OUT_USB  &out OUT_BLE  &bt BT_CLR_ALL
             >;
         };
